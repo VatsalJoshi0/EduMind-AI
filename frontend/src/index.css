@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global resets ───────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Sora', sans-serif; background: #fff; color: #1E293B; overflow-x: hidden; }
+
+/* ── Eye-candy that can't be expressed as Tailwind classes ───────── */
+.gradient-text {
+  background: linear-gradient(135deg, #fff 30%, #A5B4FF 70%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.orb1 { background: radial-gradient(circle, #3B4FCD44 0%, transparent 70%); }
+.orb2 { background: radial-gradient(circle, #F59E0B33 0%, transparent 70%); }
+.orb3 { background: radial-gradient(circle, #2A3FF033 0%, transparent 60%); }
+
+/* ── Nav link underline animation ────────── */
+.nav-link {
+  position: relative;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: #fff; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: #F59E0B;
+  transition: width 0.25s;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ── Connector dots between How-It-Works steps ─── */
+.step-line::after {
+  content: '';
+  position: absolute;
+  top: 32px; left: 50%;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, #2A3FF0, #F59E0B);
+  transform: translateX(0%);
+  display: none;
+}
+@media(min-width: 768px) { .step-line::after { display: block; } }
+
+/* ── SDG badge ────────────────────────────── */
+.sdg-badge {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Pulse animation for live indicator ── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
